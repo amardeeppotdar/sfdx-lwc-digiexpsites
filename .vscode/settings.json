@@ -1,0 +1,29 @@
+{
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/.sf": true,
+    "**/.sfdx": true
+  },
+  "xml.preferences.showSchemaDocumentationType": "none",
+  "xml.validation.filters": [
+    {
+      "pattern": "**.exsd",
+      "noGrammar": "ignore",
+      "schema": {
+        "enabled": "never"
+      }
+    },
+    {
+      "pattern": "**{.project,.classpath,plugin.xml,feature.xml,category.xml,.target,.product}",
+      "noGrammar": "ignore"
+    },
+    {
+      "pattern": "**/force-app/main/default/lwc/**/*.js-meta.xml",
+      "noGrammar": "ignore",
+      "schema": {
+        "enabled": "never"
+      }
+    }
+  ]
+}

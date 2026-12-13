@@ -1,0 +1,27 @@
+<template>
+
+    <!--
+        Boundary container:
+        - Provides background styling
+        - Keeps button centered initially
+        - Acts as anchor area before button runs away
+    -->
+    <div class="boundary-container">
+
+        <!-- Salesforce Standard Lightning Button -->
+        <!-- onmouseenter - Moves button when user tries to hover -->
+        <!-- onmouseover - Changes button text on hover -->
+        <!-- onmouseleave - Restores original text when mouse leaves -->
+        <!-- onclick - Executes action when clicked -->
+        <lightning-button
+            label={currentLabel}
+            variant="brand"
+            class="runaway-btn"
+            onmouseenter={handleMove}
+            onmouseover={handleHoverText}
+            onmouseleave={resetText}
+            onclick={handleClick}>
+        </lightning-button>
+
+    </div>
+</template>

@@ -1,0 +1,38 @@
+<template>
+    <h1 class="album-title">{title}</h1>
+    <div class="container">
+        <div class="viewport">
+            <div class="ground-shadow"></div>
+
+            <div class="book">
+                <div class="page-left">
+                    <template lwc:if={displayedImage}>
+                        <img src={displayedImage} class="fade-net" alt="Wedding Photo" />
+                    </template>
+                    <div class="gutter-shadow-left"></div>
+                </div>
+
+                <div class="right-stack">
+                    <template for:each={textList} for:item="tp">
+                        <div key={tp.id} class={tp.className} style={tp.style}>
+                            <div class="face front">
+                                <div class="text-content">
+                                    <p>{tp.content}</p>
+                                </div>
+                                <div class="gutter-shadow-right"></div>
+                            </div>
+                            <div class="face back">
+                                <template lwc:if={tp.backImage}>
+                                    <img src={tp.backImage} class="back-face-img" alt="Next Image" />
+                                </template>
+                                <div class="gutter-shadow-left"></div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="spine"></div>
+            </div>
+        </div>
+    </div>
+</template>

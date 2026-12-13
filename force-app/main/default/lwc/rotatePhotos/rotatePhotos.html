@@ -1,0 +1,11 @@
+<template>
+    <div class="cube" id="cube" style={cubeStyle}>
+        <div class="container" onpointerdown={handlePointerDown} onpointermove={handlePointerMove}
+            onpointerup={handlePointerUp} onpointerleave={handlePointerLeave}>
+            <template for:each={cards} for:item="card">
+                <div key={card.id} class={card.cls} style={card.style}>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,12 @@
+<template>
+    <template lwc:if={isVisible}>
+        <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+                <lightning-icon icon-name="utility:warning" alternative-text="warning" size="small" variant="bare" label="warning"></lightning-icon>
+            <h2>Record is updated please refresh the page to see the latest changes.
+            </h2>
+            <div class="slds-notify__close">
+                <lightning-button icon-name="utility:refresh" alternative-text="Refresh" size="small" variant="bare" onclick={handleRefresh}></lightning-button>
+            </div>
+        </div>
+    </template>
+</template>

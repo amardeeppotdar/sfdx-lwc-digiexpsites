@@ -1,0 +1,28 @@
+<template>
+    <div class="container">
+        <div class="row">
+            <div class="animation-container">
+                <img class="logo" src={loveSealSrc} onclick={handleClick} alt="Logo">
+                <span class="animate-character" onclick={handleClick}>
+                    {siteTitle}
+                </span>
+
+            </div>
+            <div class="name-container">
+                <div class="name" hidden={hideName} onclick={handleClick}>
+                    with&nbsp;
+                    <span style="--i:1">A</span>
+                    <span style="--i:2">m</span>
+                    <span style="--i:3">a</span>
+                    <span style="--i:4">r</span>
+                    <span style="--i:5">d</span>
+                    <span style="--i:6">e</span>
+                    <span style="--i:7">e</span>
+                    <span style="--i:8">p</span>
+                </div>
+                <span class="thanks" style="margin-top: -6vw;" hidden={hideThanks}>Thank You for visit here.</span>
+                <span class="thanks" style="margin-top: -1vw;" hidden={hideThanks}>Keep Visiting...!</span>
+            </div>
+        </div>
+    </div>
+</template>

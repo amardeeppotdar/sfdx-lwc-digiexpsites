@@ -1,0 +1,26 @@
+<template>
+
+    <div class={cardClass}>
+
+        <h2 class="title">{cardTitle}</h2>
+
+        <div class="date-section">
+            <p class="day">{dayName}</p>
+            <p class="date">{formattedDate}</p>
+
+            <p if:true={showTime} class="time">
+                {formattedTime}
+            </p>
+        </div>
+
+        <div class="message-section">
+            <p class="message">{specialMessage}</p>
+        </div>
+
+        <div class="message-section">
+            <p class="message">{title}</p>
+            <p class="message">{message}</p>
+        </div>
+    </div>
+
+</template>

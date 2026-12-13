@@ -1,0 +1,75 @@
+@font-face {
+    font-family: 'Signtelly-Regular';
+    src: url('/resource/Signtelly/Signtelly-Regular.ttf') format('truetype');
+}
+dialog {
+    border: none;
+    border-radius: 8px;
+    padding: 20px;
+    width: 300px;
+    align-items: center;
+    text-align: center;
+    font-size: 18px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+button {
+    margin-top: 15px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.certificate-wrapper {
+    margin-top: 30px;
+}
+.card-title {
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+    font-family: Dancing Script, cursive;
+}
+/* Apply Dancing Script to instructions */
+.instructions-container {
+    font-family: 'Dancing Script', cursive !important;
+    border:2px solid #e91e63; 
+    border-radius:10px;
+    padding:20px; 
+    background:rgba(255, 255, 255, 0.5);
+    max-width:600px; 
+    margin:auto;
+}
+
+.certificate {
+    width: auto;
+    margin: auto;
+    padding: 40px;
+    border: 6px double #d4af37;
+    background: #fff0f6;
+    text-align: center;
+}
+
+.title {
+    font-family: 'Signtelly-Regular', sans-serif;
+    font-size: 42px;
+}
+
+.content {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+.name {
+    font-family:  'Signtelly-Regular', sans-serif;
+    font-size: 28px;
+    margin: 20px 0;
+}
+
+.footer {
+    margin-top: 30px;
+    font-family: Georgia, serif;
+}

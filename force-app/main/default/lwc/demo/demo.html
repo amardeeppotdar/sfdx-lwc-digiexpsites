@@ -1,0 +1,26 @@
+<template>
+
+    <!-- Modal Header (Standard Lightning Modal Header) -->
+    <h2 class="slds-text-heading_medium slds-m-bottom_small">
+        <!--{header}-- IGNORE --->
+    </h2>
+
+    <!-- Modal Body Text -->
+    <p class="slds-m-bottom_medium">
+        <!--{body}-- IGNORE --->
+    </p>
+
+    <!-- Options Buttons -->
+    <div class="options-container">
+        <template for:each={options} for:item="option">
+            <lightning-button
+                key={option.id}
+                label={option.label}
+                variant="brand"
+                data-id={option.id}
+                onclick={handleOptionClick}>
+            </lightning-button>
+        </template>
+    </div>
+
+</template>

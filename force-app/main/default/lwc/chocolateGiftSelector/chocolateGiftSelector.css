@@ -1,0 +1,148 @@
+.title {
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+    color: #a3005a;
+    font-family: Dancing Script, cursive;
+}
+/* =====================================================
+   Base Background Container
+   ===================================================== */
+.background {
+    padding: 30px;
+    border-radius: 14px;
+    transition: background 0.7s ease;
+}
+
+/* =====================================================
+   Gradient Themes
+   ===================================================== */
+
+.bg-one {
+    background: linear-gradient(135deg, #ffe0ec, #fff1f5);
+}
+
+.bg-two {
+    background: linear-gradient(135deg, #f3e8ff, #e0c3fc);
+}
+
+.bg-three {
+    background: linear-gradient(135deg, #ffe5d9, #ffd6cc);
+}
+
+.bg-four {
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+}
+
+/* =====================================================
+   Chocolate Gallery Layout
+   ===================================================== */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+/* =====================================================
+   Chocolate Card Styling
+   ===================================================== */
+.chocolate-card {
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    text-align: center;
+    cursor: pointer;
+    font-family: Dancing Script, cursive;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover Lift Animation */
+.chocolate-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+}
+
+/* Chocolate Icon */
+.choco-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* Chocolate Name */
+.choco-name {
+    font-weight: 600;
+    font-size: 20px;
+    font-family: Dancing Script, cursive;
+}
+
+/* =====================================================
+   Message Reveal Box
+   ===================================================== */
+.message-box {
+    margin-top: 20px;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 20px;
+    text-align: center;
+    font-family: Dancing Script, cursive;
+    font-weight: 600;
+    color: #a3005a;
+    font-family: Dancing Script, cursive;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+
+    animation: fadeIn 0.8s ease;
+}
+
+/* =====================================================
+   Floating Chocolate Rain Animation
+   ===================================================== */
+.rain-container {
+    position: relative;
+    overflow: hidden;
+    height: 120px;
+    margin-top: 20px;
+}
+
+.rain {
+    position: absolute;
+    font-size: 22px;
+    animation: fall 3s linear infinite;
+}
+
+/* Random positions */
+.rain:nth-child(odd) {
+    left: 20%;
+}
+.rain:nth-child(even) {
+    left: 70%;
+}
+
+/* Falling Animation */
+@keyframes fall {
+    0% {
+        top: -20px;
+        opacity: 1;
+    }
+    100% {
+        top: 120px;
+        opacity: 0;
+    }
+}
+
+/* =====================================================
+   Fade Animation
+   ===================================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

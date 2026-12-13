@@ -1,0 +1,132 @@
+/* myComponent.css */
+:host {
+    --slds-c-card-heading-font-size: 1.2rem; /* Custom Size */
+    --slds-c-card-heading-font-weight: 800;  /* Optional weight change */
+}
+.card-title {
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+    font-family: Dancing Script, cursive;
+}
+.clear-button {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #e91e63;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Dancing Script', cursive !important;
+    font-size: 1.2rem;
+    transition: background-color 0.3s;
+}
+.clear-button:hover {
+    background-color: #d32f2f;
+}
+/* Apply Dancing Script to instructions */
+.instructions-container {
+    font-family: 'Dancing Script', cursive !important;
+    border:2px solid #e91e63; 
+    border-radius:10px;
+    padding:20px; 
+    background:rgba(255, 255, 255, 0.5);
+    max-width:600px; 
+    margin:auto;
+}
+
+.form {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: 1.5rem;
+}
+
+/* -------------------------
+   Layout
+------------------------- */
+.layout {
+    display: flex;
+    gap: 20px;
+}
+.form {
+    width: 40%;
+}
+.preview {
+    width: 60%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* -------------------------
+   Canvas Preview
+------------------------- */
+.card-canvas {
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    background: #fff;
+    max-width: 100%;
+}
+
+/* -------------------------
+   Stickers
+------------------------- */
+.sticker-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.sticker {
+    width: 100px;   /* increased size */
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.sticker:hover {
+    transform: scale(1.1);
+}
+
+/* -------------------------
+   Gradient Selector
+------------------------- */
+.gradient-list {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+.gradient-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid #ccc;
+    transition: transform 0.2s, border-color 0.2s;
+}
+.gradient-box:hover {
+    transform: scale(1.1);
+    border-color: #000;
+}
+
+/* -------------------------
+   Labels
+------------------------- */
+.label {
+    font-weight: bold;
+    margin-top: 15px;
+    display: block;
+}
+
+/* -------------------------
+   Responsive
+------------------------- */
+@media(max-width:900px){
+    .layout {
+        flex-direction: column;
+    }
+    .form, .preview {
+        width: 100%;
+    }
+    .sticker {
+        width: 120px; /* slightly smaller for mobile */
+    }
+}

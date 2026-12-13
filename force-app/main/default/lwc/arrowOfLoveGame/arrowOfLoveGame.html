@@ -1,0 +1,51 @@
+<template>
+
+    <!-- =====================================================
+         Main Game Container
+    ====================================================== -->
+    <div class="game-container">
+
+        <h2 class="title">🏹 Cupid Arrow Challenge</h2>
+
+        <!-- ============================
+             Game Playground
+        ============================= -->
+        <div class="play-area">
+
+            <!-- Heart Target -->
+            <div class={heartClass}></div>
+
+            <!-- Arrow Element -->
+            <div class={arrowClass}></div>
+
+        </div>
+
+        <!-- ============================
+             Controls
+        ============================= -->
+        <div class="controls">
+
+            <lightning-button
+                label="Shoot Arrow 💘"
+                onclick={shootArrow}
+                variant="brand">
+            </lightning-button>
+
+            <p class="score">
+                Score: {score} / Attempts: {attempts}
+            </p>
+
+        </div>
+
+        <!-- ============================
+             Proposal Reveal (Visible Only After Hit)
+        ============================= -->
+        <template if:true={showProposal}>
+            <div class="proposal-box">
+                {proposalMessage}
+            </div>
+        </template>
+
+    </div>
+
+</template>

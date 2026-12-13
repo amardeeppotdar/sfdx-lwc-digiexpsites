@@ -1,0 +1,56 @@
+<template>
+    <!-- Main card -->
+    <div class="custom-card">
+
+        <!-- Card heading -->
+        <h1 class="custom-heading">
+            Send New ❤️ Love Message 💌 To Me...!
+        </h1>
+
+        <div class="form-container">
+
+            <!-- Special day message -->
+            <p class="special-day-text">
+                {specialMessage}
+            </p>
+
+            <!-- Record edit form -->
+            <lightning-record-edit-form object-api-name="Valentine__c" onsuccess={handleSuccess} onsubmit={handleSubmit}
+                class="record-edit-form">
+
+                <div class="custom-field">
+                    <label class="custom-label">
+                        Your Loving Name 💖
+                    </label>
+                    <!-- Input field -->
+                    <lightning-input-field field-name="Name" variant="label-hidden" class="input-field">
+                    </lightning-input-field>
+
+                    <!-- Label -->
+                    <label class="custom-label">
+                        ❤️ Love Response 💌
+                    </label>
+
+                    <!-- Input field -->
+
+                    <lightning-input-field field-name="Love_Responce__c" variant="label-hidden" class="input-field">
+                    </lightning-input-field>
+
+                    <!-- Success message displayed below text area -->
+                    <div class="success-message">
+                        {successMessage}
+                    </div>
+
+                </div>
+
+                <!-- Submit button -->
+                <!-- options are base, neutral, brand, destructive, success -->
+                <div class="button-container">
+                    <lightning-button type="submit" variant="brand" label="Submit ❤️" class="submit-button">
+                    </lightning-button>
+                </div>
+
+            </lightning-record-edit-form>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,18 @@
+<template>
+    <!-- Background floating hearts -->
+    <div class={combinedClasses}>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- The bubbles that appear wherever you click on the screen -->
+    <template for:each={clickedBubbles} for:item="b">
+        <div key={b.id} class="click-bubble" style={b.style}>
+             {b.text}
+        </div>
+    </template>
+
+    <p class="name"> 
+        Made with ❤️ by Aarav Mehta
+    </p>
+</template>

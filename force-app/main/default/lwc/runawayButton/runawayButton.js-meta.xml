@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+
+            <!-- Property: Button Label -->
+            <property
+                name="buttonLabel"
+                type="String"
+                label="1. Button Text"
+                default="Catch Me!"
+            />
+
+            <!-- Property: Movement Behaviour -->
+            <property
+                name="movementMode"
+                type="String"
+                label="2. Button Behaviour"
+                datasource="Run Away,Stay Put"
+                default="Run Away"
+            />
+
+            <!-- Property: Action Type -->
+            <property
+                name="actionType"
+                type="String"
+                label="3. Action Type"
+                datasource="Show Alert,Go to URL"
+                default="Show Alert"
+            />
+
+            <!-- Property: Action Value -->
+            <property
+                name="actionValue"
+                type="String"
+                label="4. Action Value (Alert Text or URL)"
+                default="You got it!"
+            />
+
+            <property
+                name="successHoverText"
+                type="String"
+                label="Hover Success Text"
+                default="You catched me!, Yes I'm yours! 💘"
+            />
+
+
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

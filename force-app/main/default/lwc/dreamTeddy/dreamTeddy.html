@@ -1,0 +1,31 @@
+<template>
+    <!-- Main Dream Container -->
+    <div class="dream-container">
+
+        <!-- Moon Background -->
+        <div class="moon"></div>
+
+        <!-- Floating Stars -->
+        <div class="stars" style={starStyle}></div>
+
+
+        <!-- Teddy Section -->
+        <div class="teddy-wrapper" onclick={handleTeddyClick}>
+
+            <!-- Teddy Image -->
+            <img src={teddyImage} class="teddy" alt="Sleeping Teddy"/>
+
+            <!-- Dream Bubble -->
+            <template if:true={showDream}>
+                <div class="dream-bubble">
+                    {dreamMessage}
+                </div>
+            </template>
+
+        </div>
+
+        <!-- Instruction Text -->
+        <p class="instruction">💤 Click again and again to see my dream 💖</p>
+
+    </div>
+</template>

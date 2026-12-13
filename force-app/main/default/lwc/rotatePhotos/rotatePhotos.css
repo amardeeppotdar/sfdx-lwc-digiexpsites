@@ -1,0 +1,52 @@
+:host {
+    /* Mobile sizes (Default) */
+    --w: 184px;
+    --h: 230px;
+}
+
+/* Desktop sizes (Screens wider than 1024px) */
+@media (min-width: 1024px) {
+    :host {
+        --w: 250px;
+        --h: 313px;
+    }
+}
+.cube {
+    height: 500px;
+    perspective: 10000px;
+    transform-style: preserve-3d;
+    touch-action: none;
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     /* Centers vertically */
+    
+    position: relative;
+}
+.container {
+    width: min(var(--w), 90vw);
+    height: var(--h);
+    transform-style: preserve-3d;
+    animation: spinRing 12s linear infinite;
+    perspective: 10000px;
+    margin: 0 auto;
+}
+
+.card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    
+}
+
+
+@keyframes spinRing {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}

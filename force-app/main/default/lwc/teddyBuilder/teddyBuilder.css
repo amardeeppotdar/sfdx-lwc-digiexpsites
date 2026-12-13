@@ -1,0 +1,255 @@
+/* ============================================================
+   MAIN CONTAINER STYLING
+============================================================ */
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #ffe4c4 !important;
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+}
+
+.title {
+  font-size: 30px;
+  color: #ffe4c4 !important;
+  margin-bottom: 20px;
+  font-family: Dancing Script, cursive;
+}
+
+.generate-btn {
+  margin-top: 15px;
+}
+
+/* ============================================================
+   TEDDY BASE WRAPPER
+============================================================ */
+.teddy {
+  position: relative;
+  width: 100%;
+  height: 80vw;       /* scales with viewport width */
+  max-height: 450px;  /* cap for larger screens */
+  margin-top: 8vw;
+}
+
+/* ============================================================
+   BODY & BELLY
+============================================================ */
+.body {
+  width: 55%;
+  height: 50%;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  background: #d2a679; /* teddy fur color */
+}
+
+.belly {
+  width: 40%;
+  height: 40%;
+  background: #ffe4c4;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+/* ============================================================
+   HEAD & EARS
+============================================================ */
+.head {
+  width: 50%;
+  height: 32%;
+  border-radius: 50%;
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: #d2a679;
+}
+
+.ear {
+  width: 35%;
+  height: 35%;
+  border-radius: 50%;
+  position: absolute;
+  top: -8%;                /* overlap head slightly */
+  background: #d2a679;
+  z-index: 4;
+}
+
+.left-ear { left: -10%; }
+.right-ear { right: -10%; }
+
+/* ============================================================
+   ARMS
+============================================================ */
+.arm {
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  position: absolute;
+  top: 44%;
+  background: #d2a679;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.left-arm { left: 5%; transform: rotate(-20deg); }
+.right-arm { right: 5%; transform: rotate(20deg); }
+
+.arm::after {
+  content: '';
+  width: 40%;
+  height: 40%;
+  background: #ffe4c4;
+  border-radius: 50%;
+}
+
+/* ============================================================
+   LEGS
+============================================================ */
+.leg {
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 5%;              /* moved up to connect body */
+  background: #d2a679;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.left-leg { left: 12%; }
+.right-leg { right: 12%; }
+
+.leg::after {
+  content: '';
+  width: 45%;
+  height: 45%;
+  background: #ffe4c4;
+  border-radius: 50%;
+}
+
+/* ============================================================
+   FACE FEATURES
+============================================================ */
+.eyes {
+  position: absolute;
+  width: 7%;
+  height: 7%;
+  background: black;
+  border-radius: 50%;
+  top: 32%;                /* moved slightly down */
+}
+
+/* Normal Eyes: shifted left for better centering */
+.normal {
+  left: 35%;               /* shifted left */
+  transform: translateX(-120%);
+  box-shadow: 90px 0 black; /* right eye offset */
+}
+
+.cute {
+  left: 35%;
+  transform: translateX(-120%);
+  width: 8%;
+  height: 8%;
+  box-shadow: 90px 0 black;
+}
+
+.blink {
+  left: 35%;
+  transform: translateX(-120%);
+  height: 2%;
+  box-shadow: 90px 0 black;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%, 95%, 100% { height: 4%; }
+  90% { height: 1%; }
+}
+
+/* Nose: slightly larger and moved down */
+.nose {
+  width: 15%;              /* increased size */
+  height: 10%;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+  top: 60%;                /* moved down */
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ============================================================
+   ACCESSORIES
+============================================================ */
+.bow, .heart, .star {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+}
+
+.bow { font-size: 2.5rem; top: 36%; }
+.heart { font-size: 2.2rem; top: 52%; }
+.star { font-size: 2.2rem; top: 52%; }
+
+/* ============================================================
+   GIFT MESSAGE TEXT
+============================================================ */
+.gift-text {
+  position: absolute;
+  bottom: -8%;
+  width: 100%;
+  text-align: center;
+  color: #ffb6c1;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+.bounce {
+  animation: bounce 2.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.glow {
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 6px pink); }
+  to { filter: drop-shadow(0 0 12px hotpink); }
+}
+
+/* ============================================================
+   RESPONSIVE MEDIA QUERIES
+============================================================ */
+@media (max-width: 480px) {
+  .head { width: 55%; top: 2%; }
+  .belly { width: 38%; height: 42%; }
+  .arm, .leg { width: 26%; height: 26%; }
+  .nose { top: 52%; width: 11%; height: 9%; }
+}

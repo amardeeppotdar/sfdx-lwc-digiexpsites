@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+
+            <property
+                name="heading"
+                type="String"
+                label="Heading"
+                default="Valentine Message to Ananya!" />
+
+            <property
+                name="displayText"
+                type="String"
+                label="Display Text"
+                default="आयुष्याच्या वाटेवर अनेक लोक भेटले, पण तुझ्यासारखी साथ कोणाचीच लाभली नाही..." />
+
+            <property
+                name="textSize"
+                type="String"
+                label="Text Size"
+                default="small" />
+
+            <property
+                name="textColor"
+                type="String"
+                label="Text Color"
+                default="#ffffff" />
+
+            <property
+                name="backgroundColor"
+                type="String"
+                label="Background Color"
+                default="linear-gradient(135deg, #667eea 0%, #764ba2 100%)" />
+
+            <property
+                name="borderRadius"
+                type="String"
+                label="Border Radius"
+                default="16px" />
+
+            <property
+                name="padding"
+                type="String"
+                label="Padding"
+                default="10px 40px" />
+
+        </targetConfig>
+    </targetConfigs>
+
+</LightningComponentBundle>

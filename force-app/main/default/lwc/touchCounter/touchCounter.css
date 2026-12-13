@@ -1,0 +1,194 @@
+/* --- Global & Variables --- */
+* {
+    --glaze-intensity: 0px !important;
+}
+
+/* --- Parent Layout Structures --- */
+.container {
+    place-items: center;
+    flex-direction: column;
+    background: linear-gradient(90deg, #f9fafbb7 0%, #da9d60a3 100%);
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    max-width: auto;
+    margin: 0 auto;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.app-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+}
+
+.header-icon {
+    font-size: 2.5rem !important;
+}
+
+.app-title {
+    font-size: 2.25rem !important;
+    font-weight: 700 !important;
+    color: #2b2b2b !important;
+    letter-spacing: 1px;
+}
+
+.countText {
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgb(84, 40, 8) !important;
+}
+
+.bead-container {
+    position: relative;
+    width: 360px;
+    height: 360px;
+    margin: auto;
+    border-radius: 50%;
+}
+
+.bead {
+    width: 12px;
+    height: 12px;
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background:
+        radial-gradient(circle at 30% 30%,
+            #d9a066,
+            #8b4513 70%);
+    box-shadow:
+        inset 1px 1px 2px rgba(255, 255, 255, .35),
+        inset -1px -1px 2px rgba(0, 0, 0, .25),
+        0 1px 3px rgba(0, 0, 0, .35);
+}
+
+.bead.active {
+    background: #8b4513 !important;
+    opacity: 1;
+    box-shadow:
+        0 0 10px rgba(139, 69, 19, .5),
+        inset 0 2px 4px rgba(255, 255, 255, .3);
+}
+
+.bead.faded {
+    background: #a17d4f !important;
+    opacity: 0.35;
+}
+
+.guru-bead {
+    position: absolute;
+    bottom: clamp(8px, 1.5vw, 24px) !important;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-weight: bold !important;
+
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: #8b4513 !important;
+    opacity: 1;
+    box-shadow:
+        0 0 10px rgba(139, 69, 19, .5),
+        inset 0 2px 4px rgba(255, 255, 255, .3);
+}
+
+.tassel {
+    position: absolute;
+    bottom: 0.5vw;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2vw;
+    height: 20px;
+    background: linear-gradient(to bottom, #8b0000, #ff6347);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* --- Ticker Board Engine --- */
+.pad {
+    height: auto;
+    width: 100%;
+    background-color: #f3f3f3;
+    border: 2px dashed #dddddd;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    place-items: center;
+}
+
+.ticker-row {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* --- Moving Text & Alignment Core --- */
+.omText {
+    display: inline-flex !important;
+    /* Force items to sit tight side-by-side */
+    width: max-content !important;
+    /* Allows text to stretch beyond screen width safely */
+    white-space: nowrap !important;
+    flex-shrink: 0;
+    animation: runningText 15s linear infinite;
+    /* Smooth consistent speed */
+    will-change: transform;
+}
+
+.omText span {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    padding: 0 0.5rem;
+    /* Compact padding to maintain continuous word binding */
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #e27d11 !important;
+    flex-shrink: 0;
+}
+
+.noteText {
+    font-size: 1rem;
+    color: #666666 !important;
+    margin-top: 10px;
+}
+
+/* --- Controllers & Buttons --- */
+.resetButton {
+    font-size: 1.5rem;
+    font-weight: 700;
+    --slds-c-button-brand-color-background: #e27d11;
+    --slds-c-button-brand-color-border: #d63384;
+    --slds-c-button-brand-color-background-hover: #c2186a;
+    border: none;
+    border-radius: 4px;
+}
+
+/* --- 100% Unbreakable Infinite Animation Formula --- */
+@keyframes runningText {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        /* Exact center transition eliminates the blank loop white gap */
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@media (max-width: 768px) {
+    .guru-bead {
+        bottom: 4vw !important;
+        font-size: 5vw !important;
+    }
+}

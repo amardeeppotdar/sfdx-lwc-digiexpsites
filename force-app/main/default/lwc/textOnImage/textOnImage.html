@@ -1,0 +1,16 @@
+<template>
+    <div class="wrapper">
+        <c-image-custom class="child" cms-image={cmsImage} image-url={imageUrl} static-resource={staticResource} fade={fade}
+            zoom={zoom} rotate={rotate} flip={flip} blur={blur} grayscale={grayscale} sepia={sepia} bright={bright}
+            contrast={contrast} skew={skew} rotate-x={rotateX}
+            title={myTitle} 
+            subtitle={mySubtitle}>
+        </c-image-custom>
+
+        <!-- 🔥 Overlay text -->
+        <div class={computedTextClass} style={computedTextStyle}>
+            {subtitle}
+        </div>
+
+    </div>
+</template>

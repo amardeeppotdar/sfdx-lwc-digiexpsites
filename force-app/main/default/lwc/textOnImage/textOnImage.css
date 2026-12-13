@@ -1,0 +1,110 @@
+.wrapper {
+    position: relative;
+    display: block;
+}
+
+.div .content {
+    border-image-width: 0 !important;
+    border:none !important;
+}
+
+/* TRICK: Since we can't always 'delete' child CSS, 
+  we force the child's internal containers to be invisible 
+*/
+.custom-title {
+    background: transparent !important;
+    /* Hide the internal content of the child component */
+}
+
+/* Overlay container */
+.overlay-text {
+    position: absolute;
+    /* Ensure the overlay is clickable so it doesn't block the image click */
+    pointer-events: none;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    z-index: 10;
+}
+
+/* Vertical Alignment */
+.v-top {
+    justify-content: flex-start;
+}
+
+.v-center {
+    justify-content: center;
+}
+
+.v-bottom {
+    justify-content: flex-end;
+}
+
+/* Horizontal Alignment */
+.h-left {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.h-center {
+    align-items: center;
+    text-align: center;
+}
+
+.h-right {
+    align-items: flex-end;
+    text-align: right;
+}
+
+/* The actual text inside the overlay */
+.overlay-content {
+    position: absolute;
+    inset: 0;
+    /* full cover */
+    display: flex;
+    padding: 10px;
+    font-weight: bold;
+    flex-direction: column;
+    font-style: italic !important;
+}
+
+/* Overlay container */
+.overlay-text {
+    position: absolute;
+    inset: 0;
+    /* full cover */
+    display: flex;
+    padding: 10px;
+    font-weight: bold;
+    flex-direction: column;
+    font-style: italic !important;
+}
+
+/* Vertical */
+.v-top {
+    top: 10%;
+}
+
+.v-center {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.v-bottom {
+    bottom: 10%;
+}
+
+/* Horizontal */
+.h-left {
+    left: 0;
+}
+
+.h-center {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.h-right {
+    right: 0;
+}

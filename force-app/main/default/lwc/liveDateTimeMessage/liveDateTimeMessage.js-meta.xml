@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__RecordPage</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+
+            <property name="cardTitle" type="String" label="Card Title"/>
+
+            <property name="theme" type="String" label="Theme"
+                datasource="romantic,elegant,sunset,beauty"/>
+
+            <property name="showTime" type="Boolean" label="Show Time" default="true"/>
+            <property name="showHearts" type="Boolean" label="Floating Hearts" default="true"/>
+
+            <property name="defaultMessage" type="String" label="Default Message"/>
+            <property name="roseDayMessage" type="String" label="Rose Day Message"/>
+            <property name="chocolateDayMessage" type="String" label="Chocolate Day Message"/>
+            <property name="proposeDayMessage" type="String" label="Propose Day Message"/>
+            <property name="teddyDayMessage" type="String" label="Teddy Day Message"/>
+            <property name="promiseDayMessage" type="String" label="Promise Day Message"/>
+            <property name="hugDayMessage" type="String" label="Hug Day Message"/>
+            <property name="kissDayMessage" type="String" label="Kiss Day Message"/>
+            <property name="valentinesDayMessage" type="String" label="Valentine Message"/>
+
+        </targetConfig>
+    </targetConfigs>
+
+</LightningComponentBundle>

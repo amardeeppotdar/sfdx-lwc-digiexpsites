@@ -1,0 +1,89 @@
+<template>
+    <p class="title">Ananya, I want to ask you again...</p>
+    <div class="separator">
+        <p class="discription">
+            System Initialized... <br />
+            Ananya, Waiting for your input to decrypt AnanyaLoveResponse_x64.exe... <br/>
+            Click 'Open Application' button to proceed... <br/>
+        </p>
+
+        <template if:false={showResult}>
+            <div class="button-container-force">
+                <button class="terminal-btn" onclick={handleQuestion}>
+                    {buttonLabel}
+                </button>
+            </div>
+        </template>
+    </div>
+    <div class="container">
+        <template if:true={showLoading}>
+            <div class="windows__bg"  style="max-width: 650px; width: 100%;">
+                <div class="windows__bg--inner">
+                    <div class="windows__logo">
+                        <div class="windows__logo--inner red"></div>
+                        <div class="windows__logo--inner green"></div>
+                        <div class="windows__logo--inner blue"></div>
+                        <div class="windows__logo--inner yellow"></div>
+                    </div>
+                    <div class="windows__name">
+                        <p>AmarSoft</p>
+                        <div class="windows__name--inner">
+                            Ananya<span>App</span>
+                        </div>
+                    </div>
+                    <div class="windows__bg--loading">
+                        <ul>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                        </ul>
+                    </div>
+                    <p style="color: white !important; font-size: 1.9vw; --glaze-intensity: 4px !important;">Love Loading...</p>
+                </div>
+            </div>
+        </template>
+        <template if:true={showResult}>
+            <div class="window" style="max-width: 650px; width: 100%;">
+                <div class="title-bar">
+                    <div class="title-bar-text">{titleBarText}</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Close" onclick={handleClose}></button>
+                    </div>
+                </div>
+                <div class="window-body" style={winstyle}>
+                    <template if:false={showSticker}>
+                        <div class="result-heading" style={computedTextStyle}>
+                            <span class="statText">{statictext}</span>
+                            <span class="typing-wrapper" style={computedTextStyle}>
+                                {demoResult}
+                                <span class="typing-cursor" style={cursorStyle}></span>
+                            </span>
+                        </div>
+                    </template>
+
+                    <template if:true={showSticker}>
+                        <div class="sticker-display-area">
+                            <img src={stickerUrl} class="sticker-img" alt="Response" />
+                        </div>
+                    </template>
+                </div>
+                <!-- First Set: Love/Don't Love -->
+                <!-- First Set -->
+                <template if:true={showFirstScreen}>
+                    <div class="button-container-force">
+                        <button class="terminal-btn" onclick={handleLove}>I Love You ❤️</button>
+                        <button class="terminal-btn" onclick={handleDontLove}>I don't love you 💔</button>
+                    </div>
+                </template>
+
+                <!-- Second Set -->
+                <template if:true={showSecondScreen}>
+                    <div class="button-container-force">
+                        <button class="terminal-btn" onclick={handleReset}>Try Again</button>
+                        <button class="terminal-btn" onclick={handleOK}>OK</button>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

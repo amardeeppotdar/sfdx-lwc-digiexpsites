@@ -1,0 +1,52 @@
+<template>
+    <lightning-card>
+        <p class="title">💝 Ananya, Please Choose Chocolate For You 💝</p>
+
+        <!-- Dynamic Gradient Background -->
+        <div class={backgroundClass}>
+
+            <!-- Chocolate Card Gallery -->
+            <div class="gallery">
+
+                <!-- Loop through chocolates -->
+                <template for:each={chocolates} for:item="choc">
+                    <div key={choc.id}
+                         class="chocolate-card"
+                         data-id={choc.id}
+                         onclick={handleChocolateClick}>
+
+                        <!-- Chocolate Icon -->
+                        <div class="choco-icon">
+                            {choc.icon}
+                        </div>
+
+                        <!-- Chocolate Name -->
+                        <div class="choco-name">
+                            {choc.name}
+                        </div>
+
+                    </div>
+                </template>
+
+            </div>
+
+            <!-- Romantic Message Reveal -->
+            <template if:true={selectedMessage}>
+                <div class="message-box">
+                    {selectedMessage}
+                </div>
+            </template>
+
+            <!-- Chocolate Rain Animation -->
+            <template if:true={showRain}>
+                <div class="rain-container">
+                    <template for:each={rainItems} for:item="item">
+                        <span key={item} class="rain">🍫</span>
+                    </template>
+                </div>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,40 @@
+/*
+    Targets entire LWC container
+    Ensures component behaves like block element
+*/
+:host {
+    display: block;
+}
+
+/*
+    Boundary container styling
+    - Centers button initially
+    - Provides requested background design
+*/
+.boundary-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100px;
+    position: relative;
+
+    /* Requested styling */
+    background: rgba(255, 255, 255, 0.419);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/*
+    Lightning button wrapper styling
+    NOTE:
+    We cannot directly style internal lightning-button,
+    but we can apply transition and positioning here.
+*/
+.runaway-btn {
+    transition: all 0.1s ease-out;
+    z-index: 9999;
+}
+
+.runaway-btn:hover {
+    --sds-c-button-brand-color-background-hover: #9900cc;
+}

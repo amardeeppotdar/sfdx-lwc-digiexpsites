@@ -1,0 +1,167 @@
+/* 1. PARENT CONTAINER STYLING */
+.animation-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.name-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    margin: 1vw auto;
+    align-items: center;
+    min-height: clamp(5px, 2vw, 185px);
+    height: auto;
+}
+
+/* 2. SUB-TEXT AND LOGO ELEMENTS */
+.logo {
+    width: auto;
+    object-fit: cover; 
+    height: clamp(5px, 14vw, 185px);
+    margin: 1.5vw 10px;
+    background-color: rgba(250, 235, 215, 0.15) !important;
+    border-radius: 40% 40% 5% 5% / 40% 40% 5% 5% !important;
+    animation: pulseGlow 5s infinite;
+}
+
+.name {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: bold !important;
+    text-align: center;
+    margin-left: 20vw;
+    margin-top: -8vw;
+}
+
+.name span {
+    display: inline-block;
+    position: relative;
+    animation: letterjumps 3s infinite;
+    animation-delay: calc(.1s * var(--i));
+}
+
+.thanks {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: bold !important;
+    text-align: center;
+    height: auto;
+    margin-top: 10vw;
+    margin-left: 20vw;
+    animation: textgrow 3s infinite;
+}
+
+.love {
+    font-size: clamp(50px, 10vw, 85px);
+}
+
+/* 3. MAIN ANIMATED TEXT CORE (SALESFORCE APPROVED) */
+.animate-character {
+    display: inline-block !important;
+    width: 100%;
+    max-width: 80vw;
+
+    /* Typography Style */
+    font-family: 'Dancing Script', cursive !important;
+    font-weight: 800 !important;
+    font-style: italic !important;
+    font-size: clamp(15px, 6vw, 85px);
+
+    /* Gradient Background Layout */
+    background-image: linear-gradient(90deg,
+            #fff800 0%,
+            #ffaa00 18%,
+            #ff5e62 38%,
+            #ff1361 50%,
+            #ff758c 62%,
+            #ffb347 82%,
+            #fff800 100%);
+    background-size: 300%;
+    will-change: background-position;
+
+    /* Webkit Text Clipping Formula */
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+
+    /* Hardware Acceleration & Performance */
+    transform: translateZ(0);
+    animation: textclip 5s linear infinite;
+
+    /* Theme Variable Overrides */
+    --glass-bg: none !important;
+    /* No background, just the text */
+    --glass-border: none !important;
+    --glaze-color: none !important;
+}
+
+/* 4. SMOOTH ANIMATION LOOP FRAME */
+@keyframes pulseGlow {
+
+    0% {
+        filter: drop-shadow(0 0 5px #fff800);
+    }
+
+    25% {
+        filter: drop-shadow(1px 0 0 #fff800);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 25px #fff800);
+    }
+
+    75% {
+        filter: drop-shadow(1px 1px 0 #fff800) sepia(60%);
+    }
+
+    100% {
+        filter: drop-shadow(0 0 5px #fff800);
+    }
+}
+
+@keyframes textclip {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 300% center;
+    }
+}
+
+@keyframes textgrow {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes letterjumps {
+
+    0%,
+    40%,
+    100% {
+        transform: translateY(0);
+        font-size: clamp(20px, 5vw, 28px);
+    }
+
+    20% {
+        transform: translateY(-20px) scale(1.2);
+        font-size: clamp(20px, 6vw, 100px);
+    }
+}

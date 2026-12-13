@@ -1,0 +1,19 @@
+.visitor-container {
+    text-align: center;
+    padding: 1rem;
+    background: linear-gradient(135deg,
+        rgba(178, 145, 242, 0.6) 10%, 
+        rgba(232, 93, 220, 0.6) 40%,
+        rgba(247, 203, 131, 0.6) 100%);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.count {
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-style: italic;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    color: black;
+}

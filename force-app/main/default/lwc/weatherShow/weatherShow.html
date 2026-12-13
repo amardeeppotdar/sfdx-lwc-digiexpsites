@@ -1,0 +1,19 @@
+<template>
+    <div class="weather-container">
+        <h1>Fill Location</h1>
+        <lightning-map 
+            map-markers={mapMarkers} 
+            zoom-level="15" 
+            center={mapCenter}> 
+        </lightning-map>
+        
+        <lightning-input type="number" step="any" label="Latitude" value={latitude} onchange={handleLatChange}></lightning-input>
+        <lightning-input type="number" step="any" label="Longitude" value={longitude} onchange={handleLonChange}></lightning-input>
+
+        <lightning-button label="Get Weather" onclick={fetchWeather} class="fetch-button"></lightning-button>
+        <h2>Current Weather</h2>
+        <p><strong>Temperature:</strong> {temperature} °C</p>
+        <p><strong>Time:</strong> {currentTime}</p>
+        <p><strong>Wind Speed:</strong> {windSpeed} km/h</p>
+    </div>
+</template>

@@ -1,0 +1,139 @@
+<template>
+    <div class="container">
+        <header class="app-header">
+            <span class="header-icon">📿</span>
+            <h1 class="app-title">जपमाळ</h1>
+            <span class="header-icon">📿</span>
+        </header>
+        <div class="slds-p-horizontal_medium slds-p-vertical_small">
+            <p class="countText">चालू जप संख्या : {currentCounter}</p>
+            <p class="countText">एकूण जप संख्या : {counter}</p>
+            <p class="countText">पूर्ण माळ संख्या : {maalCount}</p>
+        </div>
+        <div class="bead-container">
+            <template for:each={beads} for:item="bead">
+                <span key={bead.id} class={bead.className} style={bead.style} onclick={handleTouch}>
+                </span>
+            </template>
+            <!-- Guru bead -->
+            <span class="guru-bead"></span>
+
+            <!-- Tassel -->
+            <div class="tassel"></div>
+        </div>
+        <!-- Touch Area Box -->
+
+        <div id="touchArea" class="pad" data-id="touchArea" onclick={handleTouch}>
+
+            <!-- Row 1 -->
+            <div class="ticker-row" data-id="row">
+                <div class="omText">
+                    <span>|| ॐ गं गणपतये नमः || || ॐ गं गणपतये नमः || || ॐ गं गणपतये नमः || || ॐ गं गणपतये नमः || ||
+                        ॐ
+                        गं गणपतये नमः ||&nbsp;</span>
+                    <span>|| ॐ गं गणपतये नमः || || ॐ गं गणपतये नमः || || ॐ गं गणपतये नमः || || ॐ गं गणपतये नमः || ||
+                        ॐ
+                        गं गणपतये नमः ||&nbsp;</span>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="ticker-row" data-id="row">
+                <div class="omText">
+                    <span>|| ॐ नमः शिवाय || || ॐ नमः शिवाय || || ॐ नमः शिवाय || || ॐ नमः शिवाय || || ॐ नमः शिवाय
+                        ||&nbsp;</span>
+                    <span>|| ॐ नमः शिवाय || || ॐ नमः शिवाय || || ॐ नमः शिवाय || || ॐ नमः शिवाय || || ॐ नमः शिवाय
+                        ||&nbsp;</span>
+                </div>
+            </div>
+
+            <!-- Row 3 (Long Text Single Phrase) -->
+            <div class="ticker-row" data-id="row">
+                <div class="omText">
+                    <span>ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात्
+                        ॥&nbsp;</span>
+                    <span>ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात्
+                        ॥&nbsp;</span>
+                </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="ticker-row" data-id="row">
+                <div class="omText">
+                    <span>|| श्री राम जय राम जय जय राम || || श्री राम जय राम जय जय राम || || श्री राम जय राम जय जय
+                        राम
+                        ||&nbsp;</span>
+                    <span>|| श्री राम जय राम जय जय राम || || श्री राम जय राम जय जय राम || || श्री राम जय राम जय जय
+                        राम
+                        ||&nbsp;</span>
+                </div>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="ticker-row" data-id="row">
+                <div class="omText">
+                    <span>|| ॐ श्री रामचन्द्राय नमः || || ॐ श्री रामचन्द्राय नमः || || ॐ श्री रामचन्द्राय नमः || ||
+                        ॐ
+                        श्री रामचन्द्राय नमः ||&nbsp;</span>
+                    <span>|| ॐ श्री रामचन्द्राय नमः || || ॐ श्री रामचन्द्राय नमः || || ॐ श्री रामचन्द्राय नमः || ||
+                        ॐ
+                        श्री रामचन्द्राय नमः ||&nbsp;</span>
+                </div>
+            </div>
+
+            <!-- Row 6 -->
+            <div class="ticker-row" data-id="row">
+                <div class="omText">
+                    <span>राम रामेति रामेति रमे रामे मनोरमे। सह्स्रनाम तत्तुलं राम नाम वरानने॥ राम रामेति रामेति रमे
+                        रामे मनोरमे।&nbsp;</span>
+                    <span>सह्स्रनाम तत्तुलं राम नाम वरानने॥ राम रामेति रामेति रमे रामे मनोरमे। सह्स्रनाम तत्तुलं राम
+                        नाम
+                        वरानने॥&nbsp;</span>
+                </div>
+            </div>
+
+            <!-- Row 7 -->
+            <div class="ticker-row" data-id="row">
+                <div class="omText">
+                    <span>मनोजवम् मारुततुल्यवेगम् जितेन्द्रियम् बुद्धिमताम् वरिष्ठम्। वातात्मजम् वानरयूथमुख्यम्
+                        श्रीरामदूतम् शरणम् प्रपद्ये॥&nbsp;</span>
+                    <span>मनोजवम् मारुततुल्यवेगम् जितेन्द्रियम् बुद्धिमताम् वरिष्ठम्। वातात्मजम् वानरयूथमुख्यम्
+                        श्रीरामदूतम् शरणम् प्रपद्ये॥&nbsp;</span>
+                </div>
+            </div>
+
+            <!-- Row 8 -->
+            <div class="ticker-row" data-id="row">
+                <div class="omText">
+                    <span>|| ॐ हं हनुमते नमः || || ॐ हं हनुमते नमः || || ॐ हं हनुमते नमः || || ॐ हं हनुमते नमः
+                        ||&nbsp;</span>
+                    <span>|| ॐ हं हनुमते नमः || || ॐ हं हनुमते नमः || || ॐ हं हनुमते नमः || || ॐ हं हनुमते नमः
+                        ||&nbsp;</span>
+                </div>
+            </div>
+            <!-- Row 9 -->
+            <div class="ticker-row" data-id="row">
+                <div class="omText">
+                    <span>ॐ नमोः भगवते वासुदेवाय॥ ॐ नमोः भगवते वासुदेवाय॥ ॐ नमोः भगवते वासुदेवाय॥ ॐ नमोः भगवते
+                        वासुदेवाय॥&nbsp;</span>
+                    <span>ॐ नमोः भगवते वासुदेवाय॥ ॐ नमोः भगवते वासुदेवाय॥ ॐ नमोः भगवते वासुदेवाय॥ ॐ नमोः भगवते
+                        वासुदेवाय॥&nbsp;</span>
+                </div>
+            </div>
+            <!-- Row 10 -->
+            <div class="ticker-row" data-id="row">
+                <div class="omText">
+                    <span>ॐ नमोः आदेश॥ ॐ नमोः आदेश॥ ॐ नमोः आदेश॥ ॐ नमोः आदेश॥ ॐ नमोः आदेश॥ ॐ नमोः आदेश॥&nbsp;</span>
+                    <span>ॐ नमोः आदेश॥ ॐ नमोः आदेश॥ ॐ नमोः आदेश॥ ॐ नमोः आदेश॥ ॐ नमोः आदेश॥ ॐ नमोः आदेश॥&nbsp;</span>
+                </div>
+            </div>
+
+            <p class="noteText">Touch Here</p>
+        </div>
+
+        <div class="buttonContainer">
+            <lightning-button label="Reset" variant="brand" class="resetButton"
+                onclick={handleReset}></lightning-button>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,143 @@
+<template>
+
+    <!-- ============================================================
+         MAIN CONTAINER
+         Overall Card / UI Layout
+    ============================================================= -->
+    <div class="container">
+
+        <h1 class="title">🧸 Build Your Teddy</h1>
+
+        <!-- ============================================================
+             TEDDY COLOR SELECTOR
+        ============================================================= -->
+        <lightning-combobox
+            label="Teddy Color 🎨"
+            value={teddyColor}
+            options={colorOptions}
+            onchange={handleColorChange}>
+        </lightning-combobox>
+
+
+        <!-- ============================================================
+             EYE STYLE SELECTOR
+        ============================================================= -->
+        <lightning-combobox
+            label="Eye Style 👀"
+            value={eyeStyle}
+            options={eyeOptions}
+            onchange={handleEyeChange}>
+        </lightning-combobox>
+
+
+        <!-- ============================================================
+             ACCESSORY SELECTOR
+        ============================================================= -->
+        <lightning-combobox
+            label="Accessory 🎀"
+            value={accessory}
+            options={accessoryOptions}
+            onchange={handleAccessoryChange}>
+        </lightning-combobox>
+
+
+        <!-- ============================================================
+             GENERATE TEDDY BUTTON
+        ============================================================= -->
+        <lightning-button
+            label="Generate Teddy 🎁"
+            variant="brand"
+            onclick={generateTeddy}
+            class="generate-btn">
+        </lightning-button>
+
+
+
+        <!-- ============================================================
+             TEDDY PREVIEW SECTION
+             Wrapper is VERY IMPORTANT for scaling
+        ============================================================= -->
+        <template if:true={showTeddy}>
+
+            <!-- ⭐ Wrapper handles mobile scaling safely -->
+            <div class="teddy-wrapper">
+
+                <!-- ====================================================
+                     TEDDY CHARACTER ROOT
+                     All body parts stay inside this
+                ===================================================== -->
+                <div class="teddy bounce glow">
+
+                    <!-- ================= BODY ================= -->
+                    <div class="body" style={teddyStyle}></div>
+
+                    <!-- ================= BELLY PATCH ================= -->
+                    <div class="belly"></div>
+
+
+                    <!-- ================= LEGS ================= -->
+                    <div class="leg left-leg" style={teddyStyle}></div>
+                    <div class="leg right-leg" style={teddyStyle}></div>
+
+
+                    <!-- ================= ARMS ================= -->
+                    <div class="arm left-arm" style={teddyStyle}></div>
+                    <div class="arm right-arm" style={teddyStyle}></div>
+
+
+                    <!-- ====================================================
+                         HEAD SECTION
+                         Contains ears, eyes and nose
+                    ===================================================== -->
+                    <div class="head" style={teddyStyle}>
+
+                        <!-- ===== EARS ===== -->
+                        <div class="ear left-ear" style={teddyStyle}></div>
+                        <div class="ear right-ear" style={teddyStyle}></div>
+
+                        <!-- ===== EYES ===== -->
+                        <div class={eyeClass}></div>
+
+                        <!-- ===== NOSE ===== -->
+                        <div class="nose"></div>
+
+                    </div>
+
+
+
+                    <!-- ====================================================
+                         ACCESSORIES SECTION
+                    ===================================================== -->
+
+                    <!-- 🎀 Bow -->
+                    <template if:true={showBow}>
+                        <div class="bow">🎀</div>
+                    </template>
+
+                    <!-- ❤️ Heart -->
+                    <template if:true={showHeart}>
+                        <div class="heart">❤️</div>
+                    </template>
+
+                    <!-- ⭐ Star -->
+                    <template if:true={showStar}>
+                        <div class="star">⭐</div>
+                    </template>
+
+
+
+                    <!-- ====================================================
+                         GIFT MESSAGE
+                    ===================================================== -->
+                    <p class="gift-text">
+                        ❤️ This Teddy is gift for you ❤️
+                    </p>
+
+                </div>
+            </div>
+
+        </template>
+
+    </div>
+
+</template>

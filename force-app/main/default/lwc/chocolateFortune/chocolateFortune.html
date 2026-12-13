@@ -1,0 +1,38 @@
+<template>
+    <lightning-card>
+        <p class = "title">❤️ Chocolate Fortune 🍫</p>
+
+        <!--
+            Background wrapper
+            Dynamic class is applied to change gradient every time chocolate breaks
+        -->
+        <div class={backgroundClass}>
+
+            <!-- Chocolate Display Area -->
+            <div class="chocolate-wrapper">
+
+                <!-- Chocolate Block -->
+                <!-- chocolateClass controls break animation -->
+                <div class={chocolateClass}></div>
+
+            </div>
+
+            <!-- Break Button -->
+            <lightning-button
+                label="Break Chocolate 🍫"
+                variant="brand"
+                onclick={breakChocolate}
+                class="break-btn">
+            </lightning-button>
+
+            <!-- Fortune Message (Visible After Break) -->
+            <template if:true={fortuneMessage}>
+                <div class="fortune">
+                    {fortuneMessage}
+                </div>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

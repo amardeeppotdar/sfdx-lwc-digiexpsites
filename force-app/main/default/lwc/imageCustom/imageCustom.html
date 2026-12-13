@@ -1,0 +1,23 @@
+<template>
+    <div class="container">
+        <template if:true={title}>
+            <p class="custom-title">
+                {title}
+            </p>
+        </template>
+        <div class="content">
+            <template if:true={finalImage}>
+                <div class="image-wrapper">
+                    <img src={finalImage} class="main-image" alt="Clickable image" onclick={handleImageClick} />
+                </div>
+            </template>
+
+            <template if:true={subtitle}>
+                <div class="subtitle-section" style={computedTextStyle}>
+                    <lightning-formatted-rich-text class="subtitletext" value={subtitle}>
+                    </lightning-formatted-rich-text>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,20 @@
+<template>
+    <div class="container">
+        <h1 class="title">XML to JSON Converter</h1>
+        <div class="layout">
+            <section class="input-section">
+                <span class="label">XML Input:</span>
+                <textarea class="input" placeholder="Enter XML..." oninput={handleInputChange}
+                    rows="10">{xmlInput}</textarea>
+            </section>
+            <aside class="output">
+                <span class="label">JSON Output:</span>
+                <textarea class="text" placeholder="Output will appear here..." readonly>{jsonOutput}</textarea>
+            </aside>
+        </div>
+        <div class="button-container">
+            <button class="button" onclick={convertXmlToJson}>Convert 1</button>
+            <button class="button" onclick={convertXml2Json}>Convert 2</button>
+        </div>
+    </div>
+</template>

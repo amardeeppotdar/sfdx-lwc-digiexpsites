@@ -1,0 +1,28 @@
+<template>
+
+    <div class="scroll-container">
+
+        <h2 class="title">Ancient Love Scroll 📜</h2>
+
+        <div class={scrollClass} onclick={openScroll}>
+
+            <p if:false={isScrollOpen} class="click-hint">
+                ✨ Click Me To Open Scroll ✨
+            </p>
+
+            <div class="scroll-content">
+
+                <lightning-formatted-rich-text
+                    class="typing-text"
+                    style={typingStyle}
+                    value={displayedText}>
+                </lightning-formatted-rich-text>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</template>

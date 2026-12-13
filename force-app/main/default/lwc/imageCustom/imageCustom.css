@@ -1,0 +1,139 @@
+.container {
+    max-width: auto;
+    font-family: 'Dancing Script', cursive;
+    content-visibility: auto;
+    contain-intrinsic-size: 800px;
+}
+
+.content {
+    border-image: linear-gradient(140deg,
+            rgba(232, 93, 220, 0.7),
+            transparent,
+            rgba(247, 203, 131, 0.8)) 1;
+    border-image-width: 1.5rem;
+    padding-top: 1.5rem;
+}
+
+.custom-title {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--text-primary, #1a1a1a);
+    background: linear-gradient(135deg,
+            rgba(178, 145, 242, 0.6) 10%,
+            rgba(232, 93, 220, 0.6) 40%,
+            rgba(247, 203, 131, 0.6) 100%);
+    padding: 20px;
+    border-radius: 5px 50px;
+}
+
+.subtitle-section {
+    background: rgba(255, 255, 255, 0.419);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.image-wrapper {
+    display: block;
+    /* Changed from inline-block for better mobile behavior */
+    position: relative;
+    margin: 0 auto;
+    /* Centers the image on desktop */
+    max-width: 350px;
+}
+
+@media (min-width: 1024px) {
+    .image-wrapper {
+        width: 40vw;
+        min-width: 400px;
+        /* Increased min-width for desktop readability */
+    }
+}
+
+.main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Removes tiny bottom gap */
+    object-fit: cover;
+    /* Changed to cover to ensure text stays inside the image bounds */
+    border-radius: 10px;
+    transform-style: preserve-3d;
+    transition: all 1s ease-in-out;
+}
+
+/* EFFECT CLASSES */
+/* 1 Fade */
+.fade {
+    opacity: 0.6;
+}
+
+/* Shared stability fixes */
+.zoom,
+.rotate,
+.flip,
+.skew,
+.rotateX {
+    display: inline-block;
+    transform-origin: center center;
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+/* 2 Zoom */
+.zoom {
+    transform: scale(1.03);
+}
+
+/* 3 Rotate */
+.rotate {
+    transform: rotate(4deg);
+}
+
+/* 4 Flip */
+.flip {
+    transform: rotateY(180deg);
+    backface-visibility: visible;
+}
+
+/* 5 Blur */
+.blur {
+    filter: blur(2px);
+}
+
+/* 6 Grayscale */
+.grayscale {
+    filter: grayscale(100%);
+}
+
+/* 7 Sepia */
+.sepia {
+    filter: sepia(70%);
+}
+
+/* 8 Brightness */
+.bright {
+    filter: brightness(1.15);
+}
+
+/* 9 Contrast */
+.contrast {
+    filter: contrast(130%);
+}
+
+/* 10 Skew */
+.skew {
+    transform: skewX(4deg);
+}
+
+/* 11 Rotate X */
+.rotateX {
+    display: inline-block;
+    transform: rotateX(12deg);
+    transform-origin: center;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}

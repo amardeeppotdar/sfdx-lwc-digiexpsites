@@ -1,0 +1,122 @@
+/* ============================================================
+   Main Container Styling
+   Dark romantic background
+============================================================ */
+.scroll-container {
+    background: linear-gradient(135deg, #1c1c1c, #2b2b2b);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 600px;
+    margin: auto;
+    color: white;
+}
+
+
+/* ============================================================
+   Gothic Royal Title
+   Uses Cinzel Font
+============================================================ */
+.title {
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: #f5deb3 !important;
+
+    animation: floatTitle 3s infinite ease-in-out;
+}
+
+@keyframes floatTitle {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+
+/* ============================================================
+   Scroll Wrapper
+   Parchment style + expand animation
+============================================================ */
+.scroll-wrapper {
+    width: 100%;
+    min-height: 90px;
+    background: linear-gradient(135deg, #e6d3a3, #d4b483);
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.8s ease;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.4);
+}
+
+
+/* Scroll expanded state */
+.open {
+    min-height: 230px;
+    height: auto;
+}
+
+
+/* ============================================================
+   Click Instruction Styling
+============================================================ */
+.click-hint {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    text-align: center;
+    color: #4b2e2e;
+    padding-top: 25px;
+
+    animation: glowHint 2s infinite alternate;
+}
+
+@keyframes glowHint {
+    from {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+
+/* ============================================================
+   Scroll Content
+============================================================ */
+.scroll-content {
+    padding: 35px 30px;
+    color: #4b2e2e;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   Calligraphy Romantic Typing Text
+   Uses Great Vibes Font
+============================================================ */
+.typing-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    line-height: 1.6;
+    text-align: justify;
+    letter-spacing: 1px;
+    /*white-space: pre-line;*/
+    word-wrap: break-word;
+
+}
+.scroll-wrapper {
+    width: 100%;
+    min-height: 90px;
+    background: linear-gradient(135deg, #e6d3a3, #d4b483);
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+
+    /* Smooth expand + collapse animation */
+    transition: min-height 0.8s ease, padding 0.8s ease;
+
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.4);
+}

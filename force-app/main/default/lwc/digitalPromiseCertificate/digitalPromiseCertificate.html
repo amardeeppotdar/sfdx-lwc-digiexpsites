@@ -1,0 +1,62 @@
+<template>
+    <div class="main-container">
+
+        <p class="card-title">💖 Romantic Promise Certificate</p>
+
+        <div class="instructions-container">
+            <h2 style="font-size: 25px; text-align: center;">ℹ️ Instructions</h2>
+            <ol style="color:#333; font-size:22px; line-height:1.6;">
+                <li><strong>Step 1:</strong> Enter <em>Certificate From Name</em>, <em>To Name</em></li>
+                <li><strong>Step 2:</strong> Choose a Promise.</li>
+                <li><strong>Step 3:</strong> Preview your certificate.</li>
+                <li><strong>Step 4:</strong> Download Certificate & share with your loved one.</li>
+            </ol>
+        </div>
+
+        <div class="slds-p-around_medium">
+            <lightning-record-edit-form object-api-name="Love_Promise_Certificate__c" onsubmit={handleSubmit}
+                onsuccess={handleSuccess}>
+
+                <lightning-input label="Certificate To" value={certificateTo}
+                    onchange={handleToChange}></lightning-input>
+                <lightning-input label="Certificate From" value={certificateFrom}
+                    onchange={handleFromChange}></lightning-input>
+
+                <lightning-combobox name="promisePicklist" label="Select a Promise" value={selectedPromise}
+                    placeholder="Choose a promise" options={promiseOptions} onchange={handlePromiseChange}>
+                </lightning-combobox>
+
+                <lightning-input label="Mobile Number" value={mobileNumber} onchange={handleMobileChange} required
+                    maxlength="10" pattern="[0-9]{10}"
+                    message-when-value-missing="Please enter your valid 10-digit mobile number"
+                    message-when-pattern-mismatch="Please enter a valid 10-digit mobile number">
+                </lightning-input>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button type="submit" label="Download Certificate" variant="brand"
+                        class="slds-m-right_small"></lightning-button>
+                    <lightning-button label="Clear" variant="inverse" onclick={clearFields}></lightning-button>
+                </div>
+            </lightning-record-edit-form>
+            <dialog class="alertDialog">
+                <p>{dialogMessage}</p>
+                <button onclick={closeDialog}>
+                    OK
+                </button>
+            </dialog>
+        </div>
+
+        <template if:true={isPreviewHidden}>
+            <div class="certificate-wrapper slds-m-top_xlarge">
+                <div class="certificate">
+                    <div class="title">Love Promise Certificate</div>
+                    <div class="content">This certificate is proudly presented to</div>
+                    <div class="name">{certificateTo}</div>
+                    <div class="content">{selectedPromise}</div>
+                    <div class="footer">Digitally Signed by {certificateFrom}</div>
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>

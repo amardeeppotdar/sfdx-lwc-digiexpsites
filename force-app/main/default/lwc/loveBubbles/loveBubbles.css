@@ -1,0 +1,159 @@
+.click-bubble {
+    font-size: 2.5rem;
+    pointer-events: none;
+    user-select: none;
+    animation: clickFloat 1.5s ease-out forwards;
+    /* Center the emoji on the mouse tip */
+    margin-left: -20px;
+    margin-top: -20px;
+}
+
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Base Heart */
+.hearts span {
+    position: absolute;
+    bottom: -50px;
+    animation: floatHearts linear infinite;
+    opacity: 0.6;
+    color: #7a4206 !important;
+    font-weight: bold;
+    /* --- Global & Variables --- */
+    --glaze-intensity: 0px !important;
+}
+
+.hearts span::before {
+    /* Use a variable called --my-content, with "❤️" as a fallback */
+    content: var(--my-content, "❤️");
+}
+
+/* Variable Sizes + Positions */
+.hearts span:nth-child(1) {
+    left: 5%;
+    font-size: 16px;
+    animation-duration: 7s;
+}
+
+.hearts span:nth-child(2) {
+    left: 15%;
+    font-size: 30px;
+    animation-duration: 10s;
+}
+
+.hearts span:nth-child(3) {
+    left: 25%;
+    font-size: 20px;
+    animation-duration: 8s;
+}
+
+.hearts span:nth-child(4) {
+    left: 40%;
+    font-size: 34px;
+    animation-duration: 12s;
+}
+
+.hearts span:nth-child(5) {
+    left: 55%;
+    font-size: 18px;
+    animation-duration: 9s;
+}
+
+.hearts span:nth-child(6) {
+    left: 70%;
+    font-size: 28px;
+    animation-duration: 11s;
+}
+
+.hearts span:nth-child(7) {
+    left: 80%;
+    font-size: 22px;
+    animation-duration: 8s;
+}
+
+.hearts span:nth-child(8) {
+    left: 90%;
+    font-size: 26px;
+    animation-duration: 10s;
+}
+
+.hearts span:nth-child(9) {
+    left: 60%;
+    font-size: 32px;
+    animation-duration: 13s;
+}
+
+.hearts span:nth-child(10) {
+    left: 35%;
+    font-size: 18px;
+    animation-duration: 9s;
+}
+
+/* Apply heartbeat to name */
+.name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-style: italic;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    color: black;
+    margin: 1vw auto;
+    /* 1.5s animation + 0.5s pause */
+    display: inline-block;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-origin: center;
+    animation: heartbeat 1.8s infinite;
+}
+
+/* Animation */
+@keyframes floatHearts {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: translateY(-50vh) translateX(25px) rotate(15deg) scale(1.2);
+    }
+
+    100% {
+        transform: translateY(-110vh) translateX(-25px) rotate(-15deg) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* Heartbeat animation with pause */
+@keyframes heartbeat {
+    0%,40%,80%,100% {
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+    20%,60% {
+        transform:
+            translateX(-50%)
+            scale(1.08);
+    }
+}
+
+@keyframes clickFloat {
+    0% {
+        transform: scale(0.5) translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.5) translateY(-100px);
+        opacity: 0;
+    }
+}

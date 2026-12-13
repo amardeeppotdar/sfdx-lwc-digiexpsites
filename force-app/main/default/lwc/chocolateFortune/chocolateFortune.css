@@ -1,0 +1,127 @@
+.title {
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+    color: #a3005a;
+    font-family: Dancing Script, cursive;
+}
+/* ===================================================
+   Base Background Container
+   Smooth transition when gradient changes
+   =================================================== */
+.background {
+    text-align: center;
+    padding: 30px;
+    border-radius: 14px;
+    transition: background 0.8s ease;
+}
+
+/* ===================================================
+   Gradient Themes (Changes Every Break)
+   =================================================== */
+
+.bg-one {
+    background: linear-gradient(135deg, #fff1f5, #ffe0ec);
+}
+
+.bg-two {
+    background: linear-gradient(135deg, #ffe5d9, #ffd6cc);
+}
+
+.bg-three {
+    background: linear-gradient(135deg, #f3e8ff, #e0c3fc);
+}
+
+.bg-four {
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+}
+
+.bg-five {
+    background: linear-gradient(135deg, #fceabb, #f8b500);
+}
+
+/* ===================================================
+   Chocolate Wrapper
+   =================================================== */
+.chocolate-wrapper {
+    margin: 25px 0;
+}
+
+/* ===================================================
+   Chocolate Design
+   =================================================== */
+.chocolate {
+    width: 140px;
+    height: 140px;
+    margin: auto;
+
+    background: linear-gradient(145deg, #6b3e1d, #3e2109);
+
+    border-radius: 14px;
+
+    box-shadow:
+        inset -5px -5px 10px rgba(0,0,0,0.4),
+        inset 5px 5px 10px rgba(255,255,255,0.05),
+        0 8px 18px rgba(0,0,0,0.3);
+
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* Hover Effect */
+.chocolate:hover {
+    transform: scale(1.06);
+}
+
+/* ===================================================
+   Chocolate Break Animation
+   =================================================== */
+.broken {
+    transform: rotate(25deg) scale(0.75);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+/* ===================================================
+   Break Button Styling
+   =================================================== */
+.break-btn {
+    margin-top: 10px;
+
+    --slds-c-button-brand-color-background: #d63384;
+    --slds-c-button-brand-color-border: #d63384;
+    --slds-c-button-brand-color-background-hover: #c2186a;
+}
+
+/* ===================================================
+   Fortune Message Styling
+   =================================================== */
+.fortune {
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #9c0059;
+    font-family: Dancing Script, cursive;
+    padding: 12px 18px;
+    border-radius: 10px;
+
+    background: white;
+    display: inline-block;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+    animation: fadeIn 0.8s ease;
+}
+
+/* ===================================================
+   Fade In Animation
+   =================================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

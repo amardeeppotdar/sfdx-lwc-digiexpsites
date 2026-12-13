@@ -1,0 +1,69 @@
+<template>
+        <p class="card-title">💖Valentine Greeting Card Generator 💌</p>
+        <div class="instructions-container">
+        <h2 style="font-size: 25px; text-align: center;">ℹ️ Instructions</h2>
+        <ol style="color:#333; font-size:22px; line-height:1.6;">
+            <li><strong>Step 1:</strong> Enter <em>From Name</em>, <em>To Name</em> and your message.</li>
+            <li><strong>Step 2:</strong> Choose a background.</li>
+            <li><strong>Step 3:</strong> Add stickers (maximum up to 3).</li>
+            <ul><strong></strong> You can remove a sticker by clicking on it.</ul>
+            <li><strong>Step 4:</strong> Preview your card.</li>
+            <li><strong>Step 5:</strong> Download &amp; share with your loved one.</li>
+        </ol>
+        </div>
+
+        <div class="layout">
+            <!-- LEFT FORM -->
+            <div class="form">
+                <!-- To / From Inputs -->
+                <lightning-input label="To" value={toName} onchange={handleTo}></lightning-input>
+                <lightning-input label="From" value={fromName} onchange={handleFrom}></lightning-input>
+
+                <!-- Message Input -->
+                <lightning-textarea
+                    label="Message"
+                    value={message}
+                    onchange={handleMessage}
+                    maxlength="200">
+                </lightning-textarea>
+                <button class="clear-button" onclick={clearMessage}>Clear</button>
+                <!-- Gradient Selector -->
+                <p class="label">Select Background</p>
+                <div class="gradient-list">
+                    <template for:each={gradients} for:item="g">
+                        <div key={g.id}
+                             class="gradient-box"
+                             style={g.style}
+                             data-id={g.id}
+                             onclick={selectGradient}>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Sticker Selection -->
+                <p class="label">Select Stickers (max 3)</p>
+                <div class="sticker-list">
+                    <template for:each={stickers} for:item="st">
+                        <img key={st.name}
+                             src={st.url}
+                             class="sticker"
+                             onclick={addSticker}/>
+                    </template>
+                </div>
+
+                <!-- Download Button -->
+                <lightning-button 
+                    label="Download" 
+                    variant="brand" 
+                    onclick={downloadImage}
+                ></lightning-button>
+            </div>
+
+            <!-- RIGHT PREVIEW -->
+            <div class="preview">
+                <!-- Canvas replaces DOM preview -->
+                <canvas class="card-canvas" width="800" height="600"></canvas>
+            </div>
+
+        </div>
+</template>

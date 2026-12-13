@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+
+            <!-- Subtitle -->
+            <property name="subtitle" type="String" label="Image Subtitle" />
+
+            <!-- CMS Image Picker -->
+            <property
+                name="cmsImage"
+                type="ContentReference"
+                label="CMS Image"
+                filter="cms_image" />
+
+            <!-- External URL -->
+            <property
+                name="imageUrl"
+                type="String"
+                label="External Image URL" />
+
+            <!-- Static Resource -->
+            <property
+                name="staticResource"
+                type="String"
+                label="Static Resource Name" />
+            <property
+                name="textAlign"
+                type="String"
+                label="Text Alignment"
+                datasource="left,center,right"
+                default="center" />
+
+            <property
+                name="textSize"
+                type="String"
+                label="Text Size (px)"
+                default="16" />
+
+            <property
+                name="fontColor"
+                type="color"
+                label="Font Color"
+                default="#ffffff" />
+
+            <property name="verticalAlign" type="String" label="Vertical Position"
+                datasource="top,center,bottom" default="center" />
+
+            <property name="horizontalAlign" type="String" label="Horizontal Position"
+                datasource="left,center,right" default="center" />
+
+            <property name="boxWidth" type="String" label="Text Box Width (%)" default="100" />
+
+            <property name="boxPadding" type="String" label="Text Padding (px)" default="10" />
+
+            <property name="fade" type="Boolean" label="🔥 Effects: Fade" />
+            <property name="zoom" type="Boolean" label="🔥 Effects: Zoom" default="true" />
+            <property name="rotate" type="Boolean" label="🔥 Effects: Rotate" default="true" />
+            <property name="flip" type="Boolean" label="🔥 Effects: Flip" />
+            <property name="blur" type="Boolean" label="🔥 Effects: Blur" />
+            <property name="grayscale" type="Boolean" label="🔥 Effects: Grayscale" default="true" />
+            <property name="sepia" type="Boolean" label="🔥 Effects: Sepia" />
+            <property name="bright" type="Boolean" label="🔥 Effects: Brightness" />
+            <property name="contrast" type="Boolean" label="🔥 Effects: Contrast" />
+            <property name="skew" type="Boolean" label="🔥 Effects: Skew" />
+            <property name="rotateX" type="Boolean" label="🔥 Effects: Rotate X" default="true" />
+
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

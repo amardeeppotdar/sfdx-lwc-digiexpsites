@@ -1,0 +1,30 @@
+/* ===== Header Styling ===== */
+.modal-header {
+    font-size: 24px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #e91e63; /* Pink romantic color */
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* ===== Body Styling ===== */
+.modal-body {
+    font-size: 16px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #444;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* ===== Buttons Layout ===== */
+.options-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* ===== Button Font Customization ===== */
+.option-button {
+    --slds-c-button-brand-font-size: 20px;
+    --slds-c-button-radius-border: 10px;
+}

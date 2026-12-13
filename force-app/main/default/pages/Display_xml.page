@@ -1,0 +1,10 @@
+<apex:page controller="XmlDynamicAccounts">
+    <apex:form >
+        <apex:pageBlock >
+            <apex:pageBlockSection >
+                <apex:commandButton Value="Display XML" action="{!displayXML}"/>
+                <apex:inputTextarea value="{!xmlString}" cols="80" rows="100"/>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

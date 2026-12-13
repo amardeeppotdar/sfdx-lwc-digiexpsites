@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+
+            <!-- CMS Image Picker -->
+            <property
+                name="cmsImage"
+                type="ContentReference"
+                label="CMS Image"
+                filter="cms_image" />
+
+            <!-- External URL -->
+            <property
+                name="imageUrl"
+                type="String"
+                label="External Image URL" />
+
+            <!-- Static Resource -->
+            <property
+                name="staticResource"
+                type="String"
+                label="Static Resource Name" />
+            <!-- Site Title -->
+            <property
+                name="siteTitle"
+                type="String"
+                label="Site Title"
+                default="꧁༺Share the love༻꧂" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

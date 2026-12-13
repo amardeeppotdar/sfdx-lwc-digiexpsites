@@ -1,0 +1,105 @@
+<template>
+    <div class="app-wrapper">
+        <!-- Custom Modern Container replacing lightning-card -->
+        <div class="app-container">
+            <!-- Custom App Header -->
+            <header class="app-header">
+                <span class="header-icon">🕉️</span>
+                <h1 class="app-title">श्रीमद्‍ भगवद्‍ गीता श्लोक दर्शक</h1>
+                <span class="header-icon">🕉️</span>
+            </header>
+            <p class="geeta-description">
+                येथे तुम्ही सविस्तर श्रीमद्भगवद्गीता वाचू शकता. या संग्रहात तब्बल <strong>२२ वेगवेगळ्या लेखकांचे
+                    अनुवाद आणि भाष्य</strong> उपलब्ध आहेत.
+                दररोज फक्त <strong>२ श्लोक</strong> वाचा — <em>१ वर्षात संपूर्ण गीता पूर्ण होईल!</em>
+            </p>
+            <div class="geeta-highlight">
+                <p>📘 प्रत्येक श्लोकासोबत अर्थ, तात्पर्य आणि जीवनाशी संबंधित संदेश दिलेले आहेत.</p>
+                <p>🌺 आत्मिक शांती आणि प्रेरणा मिळवण्यासाठी आजच वाचन सुरू करा.</p>
+            </div>
+
+            <!-- Streamlined Input Bar Layout -->
+            <div class="search-bar">
+                <lightning-input type="number" name="chapter" label="अध्याय" value={chapter} class="search-input"
+                    onchange={handleChapterChange}>
+                </lightning-input>
+
+                <lightning-input type="number" name="shlok" label="श्लोक" value={shlok} class="search-input"
+                    onchange={handleShlokChange}>
+                </lightning-input>
+                <button class="fetch-button" onclick={handleCallout}>दाखवा</button>
+            </div>
+            <div class="button-container">
+                <button class="fetch-button" onclick={handlePrev}>मागील श्लोक</button>
+                <button class="fetch-button" onclick={handleNext}>पुढील श्लोक</button>
+            </div>
+
+            <!-- Dynamic Output Presentation Window -->
+            <template if:true={result}>
+                <div class="content-body">
+
+                    <!-- Master Shlok Display Block -->
+                    <div class="verse-presenter">
+                        <h2 class="verse-number">
+                            अध्याय {result.chapter} श्लोक {result.verse}<br>
+                            Verse {result.chapter}.{result.verse}
+                        </h2>
+                        <p class="shlok-text">{result.slok}</p>
+                        <p class="transliteration-text">
+                            <em>{result.transliteration}</em>
+                        </p>
+                    </div>
+
+                    <hr class="section-divider" />
+
+                    <h3 class="section-title">अनुवाद आणि भाष्य</h3>
+
+                    <!-- Dynamic Loop Mapping Authors -->
+                    <template for:each={formattedTranslations} for:item="authorData" for:index="index">
+                        <div key={authorData.key} class="author-card">
+                            <div class="slds-grid slds-wrap">
+
+                                <!-- Left Profile Column -->
+                                <div class="slds-size_1-of-1 slds-medium-size_3-of-12 author-header">
+                                    <span class="index-number">{authorData.displayIndex}</span>
+                                    <span class="author-name">{authorData.author}</span>
+                                </div>
+
+                                <!-- Right Commentary Content Column -->
+                                <div class="slds-size_1-of-1 slds-medium-size_9-of-12 content-pane">
+                                    <template if:true={authorData.hindiTranslation}>
+                                        <p class="translation-item"><strong>Hindi:</strong>
+                                            {authorData.hindiTranslation}</p>
+                                    </template>
+
+                                    <template if:true={authorData.englishTranslation}>
+                                        <p class="translation-item"><strong>English:</strong>
+                                            {authorData.englishTranslation}</p>
+                                    </template>
+
+                                    <template if:true={authorData.commentary}>
+                                        <div class="commentary-item">
+                                            <span class="commentary-badge">भाष्य / Commentary</span>
+                                            <p>{authorData.commentary}</p>
+                                        </div>
+                                    </template>
+                                </div>
+
+                            </div>
+                        </div>
+                    </template>
+
+                </div>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="empty-state">
+                    <span class="error-icon">⚠️</span>
+                    <p class="error-message-text">{errorMessage}</p>
+                    <div class="empty-icon">📖</div>
+                    <p>Please enter correct chapter and verse above, then click Fetch Verse.</p>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>
